@@ -22,7 +22,7 @@ export default function Logo({ compact = false }) {
           EVENT<span className="text-[#F4B942]">.</span>9TEEN
         </span>
         {!compact && (
-          <span className="hidden min-[380px]:block text-[9px] sm:text-[11px] font-medium tracking-[0.1em] sm:tracking-[0.15em] uppercase text-[#CBD5F0]/85 mt-0.5">
+          <span className="hidden min-[380px]:block whitespace-nowrap text-[8.5px] sm:text-[11px] font-medium tracking-[0.06em] sm:tracking-[0.15em] uppercase text-[#CBD5F0]/85 mt-0.5">
             Make Every Moment Count.
           </span>
         )}
