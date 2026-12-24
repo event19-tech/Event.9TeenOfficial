@@ -31,16 +31,31 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  function scrollToSection(sectionId) {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
   function handleNavClick(sectionId) {
+    const wasDrawerOpen = menuOpen;
+    // Unlock body scroll immediately so mobile browsers allow scrolling
+    document.body.style.overflow = "";
     setMenuOpen(false);
+
     if (location.pathname !== "/") {
       navigate(`/#${sectionId}`);
-      setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-      }, 80);
+      setTimeout(() => scrollToSection(sectionId), 260);
       return;
     }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+
+    if (wasDrawerOpen) {
+      // Wait for mobile drawer exit animation before computing target offset
+      setTimeout(() => scrollToSection(sectionId), 260);
+    } else {
+      scrollToSection(sectionId);
+    }
   }
 
   const waQuickLink = buildWhatsAppUrl(

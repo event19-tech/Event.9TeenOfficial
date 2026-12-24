@@ -1,5 +1,5 @@
-import React, { useState, lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React, { useState, useEffect, lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
@@ -19,8 +19,26 @@ const PrivacyPolicy = lazy(() => import("./components/PrivacyPolicy"));
 const TermsPage = lazy(() => import("./components/TermsPage"));
 
 function HomePage({ selectedEvent, onSelectEvent }) {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace("#", "");
+    const t = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }, 120);
+    return () => clearTimeout(t);
+  }, [hash]);
+
   function scrollTo(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   }
 
   function handleSelectEvent(evName) {

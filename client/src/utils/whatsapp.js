@@ -1,11 +1,14 @@
+const rawPhone = import.meta.env.VITE_PHONE_RAW || "9054432257";
+const waNumber = import.meta.env.VITE_WHATSAPP_NUMBER || `91${rawPhone}`;
+
 export const BRAND = {
   name: "EVENT.9TEEN",
   tagline: "Make Every Moment Count.",
-  phoneDisplay: "+91 9054432257",
-  phoneRaw: "9054432257",
-  email: "event9teenoffical@gmail.com",
-  whatsappNumber: "919054432257",
-  whatsappBase: "https://wa.me/919054432257",
+  phoneDisplay: import.meta.env.VITE_PHONE_DISPLAY || `+91 ${rawPhone}`,
+  phoneRaw: rawPhone,
+  email: import.meta.env.VITE_CONTACT_EMAIL || "event9teenoffical@gmail.com",
+  whatsappNumber: waNumber,
+  whatsappBase: `https://wa.me/${waNumber}`,
   instagramHandle: "@EVENT.9TEEN",
   instagramUrl: "https://www.instagram.com/event.9teen/",
 };
