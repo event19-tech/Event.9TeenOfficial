@@ -159,8 +159,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom Ornamental Bar */}
-        <div className="mt-10 pt-6 border-t border-[#C89A45]/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#CBD5F0]">
+        <div className="mt-10 pt-6 border-t border-[#C89A45]/25 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#CBD5F0] text-center md:text-left">
           <p>&copy; {new Date().getFullYear()} EVENT.9TEEN. Make Every Moment Count.</p>
+          <p>
+            &copy; Developed by{" "}
+            <a
+              href="https://shristicodex.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#F4B942] hover:underline"
+            >
+              ShristiCodex
+            </a>
+          </p>
           <div className="flex items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-[#F4B942] transition-colors">
               Privacy Policy
