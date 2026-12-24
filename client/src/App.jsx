@@ -74,7 +74,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <Preloader />
-        <div className="min-h-[100dvh] flex flex-col">
+        <div className="min-h-[100dvh] flex flex-col pt-16 sm:pt-[72px]">
           <Navbar />
           <main className="flex-1">
             <Suspense

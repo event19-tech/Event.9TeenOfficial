@@ -155,7 +155,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                   }}
                   placeholder="e.g. Aarav & Priya"
                   aria-invalid={Boolean(errors.name)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942] min-h-[46px]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942] min-h-[46px]"
                 />
                 {errors.name && (
                   <p role="alert" className="mt-1 text-xs text-rose-300 flex items-center gap-1">
@@ -181,7 +181,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                   }}
                   placeholder="+91 98XXXXXXXX"
                   aria-invalid={Boolean(errors.phone)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942] min-h-[46px]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942] min-h-[46px]"
                 />
                 {errors.phone && (
                   <p role="alert" className="mt-1 text-xs text-rose-300 flex items-center gap-1">
@@ -201,7 +201,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                   id="e9-event"
                   value={form.eventType}
                   onChange={(e) => setForm({ ...form, eventType: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] focus:outline-none focus:border-[#F4B942] min-h-[46px]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] focus:outline-none focus:border-[#F4B942] min-h-[46px]"
                 >
                   {ALL_EVENTS.map((ev) => (
                     <option key={ev} value={ev} className="bg-[#080F29] text-[#FFF8EC]">
@@ -225,7 +225,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                     if (errors.eventDate) setErrors({ ...errors, eventDate: "" });
                   }}
                   aria-invalid={Boolean(errors.eventDate)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] focus:outline-none focus:border-[#F4B942] min-h-[46px]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] focus:outline-none focus:border-[#F4B942] min-h-[46px]"
                 />
                 {errors.eventDate && (
                   <p role="alert" className="mt-1 text-xs text-rose-300 flex items-center gap-1">
@@ -246,7 +246,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                   id="e9-guests"
                   value={form.guests}
                   onChange={(e) => setForm({ ...form, guests: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] focus:outline-none focus:border-[#F4B942] min-h-[46px]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] focus:outline-none focus:border-[#F4B942] min-h-[46px]"
                 >
                   <option value="Intimate (2-25)" className="bg-[#080F29] text-[#FFF8EC]">Intimate (2–25 Guests)</option>
                   <option value="25-50" className="bg-[#080F29] text-[#FFF8EC]">25–50 Guests</option>
@@ -268,7 +268,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
                   placeholder="Home, Terrace, Banquet, Resort..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942] min-h-[46px]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942] min-h-[46px]"
                 />
               </div>
             </div>
@@ -284,7 +284,7 @@ export default function CelebrationBriefForm({ selectedEvent }) {
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 placeholder="Share your vision, floral preferences, colour mood, or special moments..."
-                className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942]"
+                className="w-full px-4 py-3 rounded-xl border border-[#C89A45]/28 bg-[#182B66]/80 text-base sm:text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/55 focus:outline-none focus:border-[#F4B942]"
               />
             </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -23,39 +23,29 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Lock background scrolling when mobile drawer is open
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
   function scrollToSection(sectionId) {
     const el = document.getElementById(sectionId);
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    const headerOffset = 74;
+    const targetY = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
   }
 
   function handleNavClick(sectionId) {
-    const wasDrawerOpen = menuOpen;
-    // Unlock body scroll immediately so mobile browsers allow scrolling
-    document.body.style.overflow = "";
     setMenuOpen(false);
 
     if (location.pathname !== "/") {
       navigate(`/#${sectionId}`);
-      setTimeout(() => scrollToSection(sectionId), 260);
+      requestAnimationFrame(() => {
+        setTimeout(() => scrollToSection(sectionId), 120);
+      });
       return;
     }
 
-    if (wasDrawerOpen) {
-      // Wait for mobile drawer exit animation before computing target offset
-      setTimeout(() => scrollToSection(sectionId), 260);
-    } else {
+    // Wait one frame after closing fixed drawer, then scroll smoothly
+    requestAnimationFrame(() => {
       scrollToSection(sectionId);
-    }
+    });
   }
 
   const waQuickLink = buildWhatsAppUrl(
@@ -64,13 +54,13 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-[#080F29]/90 backdrop-blur-md border-b border-[#C89A45]/25 shadow-lg"
-          : "bg-[#0A1334]/45 backdrop-blur-sm border-b border-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-300 will-change-transform ${
+        scrolled || menuOpen
+          ? "bg-[#080F29]/95 backdrop-blur-md border-b border-[#C89A45]/30 shadow-lg"
+          : "bg-[#0A1334]/75 backdrop-blur-sm border-b border-[#C89A45]/10"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2">
         <Logo />
 
         {/* Desktop Navigation */}
@@ -98,7 +88,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a
             href={`tel:${BRAND.phoneDisplay.replace(/\s+/g, "")}`}
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C89A45]/35 bg-[#111F4D]/75 text-xs font-semibold text-[#FFF8EC] hover:border-[#F4B942] transition-colors"
@@ -111,14 +101,14 @@ export default function Navbar() {
             href={waQuickLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-md transition-transform active:scale-95 min-h-[40px]"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-md transition-transform active:scale-95 min-h-[40px]"
             style={{
               background: "linear-gradient(135deg, #F4B942 0%, #C89A45 100%)",
               color: "#080F29",
             }}
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
-            <span>WhatsApp</span>
+            <span className="hidden min-[360px]:inline">WhatsApp</span>
           </a>
 
           <button
@@ -137,26 +127,34 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: EASE_LUXURY }}
-            className="lg:hidden overflow-hidden border-t border-[#C89A45]/25 bg-[#080F29]/98 backdrop-blur-lg"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: EASE_LUXURY }}
+            className="lg:hidden border-t border-[#C89A45]/25 bg-[#080F29]/98 backdrop-blur-lg max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-2xl"
           >
-            <nav className="px-4 py-5 space-y-2.5" aria-label="Mobile Navigation">
-              {NAV_LINKS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className="w-full px-4 py-3.5 rounded-xl border border-[#C89A45]/25 bg-[#111F4D]/90 text-left text-sm font-semibold text-[#FFF8EC] hover:border-[#F4B942] transition-colors cursor-pointer"
-                >
-                  {item.label}
-                </button>
-              ))}
+            <nav className="px-4 py-4 space-y-2" aria-label="Mobile Navigation">
+              {NAV_LINKS.map((item) => {
+                const isActive = location.pathname === "/" && activeId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavClick(item.id)}
+                    className={`w-full px-4 py-3.5 rounded-xl border text-left text-sm font-semibold transition-colors cursor-pointer min-h-[46px] ${
+                      isActive
+                        ? "border-[#F4B942] bg-[#182B66] text-[#F4B942]"
+                        : "border-[#C89A45]/25 bg-[#111F4D]/90 text-[#FFF8EC] active:bg-[#182B66]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
               <a
                 href={`tel:${BRAND.phoneDisplay.replace(/\s+/g, "")}`}
-                className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-[#C89A45]/35 bg-[#182B66]/70 text-sm font-semibold text-[#F4B942]"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl border border-[#C89A45]/35 bg-[#182B66]/70 text-sm font-semibold text-[#F4B942] min-h-[46px]"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call {BRAND.phoneDisplay}</span>

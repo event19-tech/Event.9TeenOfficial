@@ -100,7 +100,7 @@ export default function CelebrationPortfolio({ selectedEvent, onSelectEvent }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Haldi, Godh Bharai, Rooftop..."
               aria-label="Search celebrations"
-              className="w-full pl-10 pr-10 py-3 rounded-full border border-[#C89A45]/35 bg-[#111F4D] text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/65 focus:outline-none focus:border-[#F4B942]"
+              className="w-full pl-10 pr-10 py-3 rounded-full border border-[#C89A45]/35 bg-[#111F4D] text-base sm:text-sm text-[#FFF8EC] placeholder:text-[#CBD5F0]/65 focus:outline-none focus:border-[#F4B942]"
             />
             {query && (
               <button

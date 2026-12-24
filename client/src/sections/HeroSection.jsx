@@ -217,7 +217,7 @@ export default function HeroSection({ onPlanClick, onExploreClick }) {
               </span>
             </div>
 
-            <h1 className="font-editorial font-semibold tracking-tight leading-[1.04] text-[clamp(2.35rem,7.2vw,4.9rem)] text-[#FFF8EC]">
+            <h1 className="font-editorial font-semibold tracking-tight leading-[1.06] text-[clamp(2rem,6.8vw,4.9rem)] text-[#FFF8EC]">
               <span className="block">
                 {line1.map((word) => (
                   <span key={word} className="hero-word inline-block mr-2.5 sm:mr-3">
